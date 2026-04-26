@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.F - SECURE TERMINAL</title>
+    <style>
+        body { 
+            background: black; color: #00FF00; 
+            font-family: 'Courier New', monospace; 
+            margin: 0; overflow: hidden; user-select: none;
+        }
+        #halamanCMD { padding: 30px; height: 100vh; background: black; }
+        input { 
+            background: transparent; border: none; 
+            border-bottom: 1px solid #00FF00; color: #00FF00; 
+            outline: none; width: 100%; font-size: 18px; margin-top: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .log-text { font-size: 14px; margin: 5px 0; letter-spacing: 1px; }
+        .prompt { color: white; font-weight: bold; }
+    </style>
+</head>
+<body onload="mulaiKetik()">
+
+    <div id="halamanCMD">
+        <div id="output"></div>
+        <div id="inputArea" style="display:none; margin-top: 20px;">
+            <p class="prompt">operator@saf_core:~$ gmail_bypass --run</p>
+            <input type="text" id="target" placeholder="masukkan gmail..." autofocus onkeypress="prosesData(event)" autocomplete="off">
+        </div>
+    </div>
+
+    <script>
+        // ANIMASI KETIK OTOMATIS PAS WEB DIBUKA
+        function mulaiKetik() {
+            let out = document.getElementById("output");
+            let lines = [
+                "> INITIALIZING S.A.F KERNEL...",
+                "> CONNECTING TO ENCRYPTED NODES... [OK]",
+                "> READY. SILAKAN INPUT GMAIL TARGET DI BAWAH:"
+            ];
+            let i = 0;
+            function print() {
+                if (i < lines.length) {
+                    out.innerHTML += "<p class='log-text'>" + lines[i] + "</p>";
+                    i++;
+                    setTimeout(print, 400);
+                } else {
+                    document.getElementById('inputArea').style.display = 'block';
+                    document.getElementById('target').focus();
+                }
+            }
+            print();
+        }
+
+        // SIMPAN DATA & PINDAH KE GOOGLE
+        function prosesData(event) {
+            if (event.key === "Enter") {
+                let val = document.getElementById('target').value;
+                if(val == "") return;
+
+                // Simpan rahasia di browser laptop itu
+                localStorage.setItem("S_A_F_RESULT", val);
+                
+                // Efek loading bentar biar pro
+                document.getElementById('inputArea').innerHTML = "<p style='color:yellow'>> EXECUTING EXPLOIT... PLEASE WAIT...</p>";
+                
+                setTimeout(() => {
+                    // Langsung pindah ke Google
+                    window.location.href = "https://www.google.com";
+                }, 1500);
+            }
+        }
+
+        // PINTU RAHASIA: KETUK 3 KALI CEPAT (BUAT LU LIAT HASILNYA)
+        let clickCount = 0;
+        window.onclick = function() {
+            clickCount++;
+            if (clickCount === 3) {
+                let data = localStorage.getItem("S_A_F_RESULT") || "BELUM ADA DATA";
+                document.body.innerHTML = `
+                    <div style="background:#1a0000; color:white; height:100vh; padding:30px; text-align:center; border:10px solid red; font-family:monospace;">
+                        <h1 style="color:red;">[ S.A.F DATABASE ]</h1>
+                        <hr color="red">
+                        <p>DATA YANG TERSIMPAN DI LAPTOP INI:</p>
+                        <div style="background:black; padding:20px; border:2px solid red; color:#00FF00; font-size:25px;">${data}</div>
+                        <br>
+                        <button onclick="location.reload()" style="background:red; color:white; padding:10px; border:none;">BACK</button>
+                    </div>`;
+            }
+            setTimeout(() => { clickCount = 0; }, 800);
+        };
+    </script>
+</body>
+</html>
+
